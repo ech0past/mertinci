@@ -7,23 +7,240 @@
 
   <title>İnci & Mert | 19.09.2024</title>
 
-  <link rel="icon" type="image/png" href="/foto2.jpg">
-
   <meta name="description" content="19 Eylül 2024'den itibaren başlayan hikayemize göz atmak ister misin?">
-
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://incimert.com/">
+  <link rel="icon" type="image/jpeg" href="/images/foto2.jpg">
 
-  <meta http-equiv="refresh" content="0;url=/home">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #08040e;
+      font-family: Arial, sans-serif;
+    }
+
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      background: radial-gradient(
+        circle at 50% 40%,
+        #42144f 0%,
+        #190c24 45%,
+        #08040e 100%
+      );
+      transition: opacity .8s ease;
+    }
+
+    #loading-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      font-size: 65px;
+      animation: heartbeat 1.2s infinite;
+      filter: drop-shadow(0 0 22px #ec4899);
+    }
+
+    .title {
+      margin-top: 25px;
+      font-size: 34px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg,#f9a8d4,#c084fc);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .subtitle {
+      margin-top: 13px;
+      color: #e9c5f7;
+      font-size: 13px;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .bar {
+      width: 230px;
+      height: 6px;
+      margin-top: 35px;
+      border-radius: 20px;
+      background: #ffffff25;
+      overflow: hidden;
+    }
+
+    #progress {
+      width: 0%;
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg,#ec4899,#a855f7);
+      transition: width .3s ease;
+    }
+
+    #percentage {
+      margin-top: 14px;
+      color: #f9a8d4;
+      font-size: 14px;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 35px;
+      color: #a78bba;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.17); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loading-screen">
+
+    <div class="heart">❤️</div>
+
+    <div class="title">İnci & Mert</div>
+
+    <div class="subtitle">
+      Bizim küçük dünyamız hazırlanıyor...
+    </div>
+
+    <div class="bar">
+      <div id="progress"></div>
+    </div>
+
+    <div id="percentage">%0</div>
+
+    <div class="footer">
+      EST. 19.09.2024 · FOREVER
+    </div>
+
+  </div>
 
   <script>
-    window.location.replace("/home");
+    const images = [
+      "2024.jpg",
+      "2025.jpg",
+      "2026.jpg",
+      "aynalikemer.jpeg",
+      "doomsday.jpg",
+      "fenerbahce.jpg",
+      "festival.jpeg",
+      "fikrimin.jpeg",
+      "final.jpg",
+      "firtinam.jpeg",
+      "foto1.jpg",
+      "foto2.jpg",
+      "foto3.jpg",
+      "foto4.jpg",
+      "foto5.jpg",
+      "foto6.jpg",
+      "masal.jpg",
+      "pengu.jpg",
+      "primemall.jpeg",
+      "sankopark.jpeg",
+      "sevince.jpeg",
+      "tatliylaballa.jpeg",
+      "yolpark.jpg"
+    ].map(file => "/images/" + file);
+
+    const gallery = [
+      "1.jpg",
+      "2.jpg",
+      "3.jpg",
+      "4.jpg",
+      "5.jpg",
+      "6.jpg"
+    ].map(file => "/fotograflar/" + file);
+
+    const music = [
+      "aynali.mp3",
+      "fikrimin.mp3",
+      "firtinam.mp3",
+      "lovesong.mp3",
+      "sevince.mp3",
+      "yalin.mp3"
+    ].map(file => "/music/" + file);
+
+    const assets = [...images, ...gallery, ...music];
+
+    const screen = document.getElementById("loading-screen");
+    const progress = document.getElementById("progress");
+    const percentage = document.getElementById("percentage");
+
+    let loaded = 0;
+
+    function updateProgress() {
+      loaded++;
+
+      const value = Math.round(
+        loaded / assets.length * 100
+      );
+
+      progress.style.width = value + "%";
+      percentage.textContent = "%" + value;
+    }
+
+    async function downloadAsset(url) {
+      try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error("Dosya yüklenemedi: " + url);
+        }
+
+        await response.arrayBuffer();
+
+        return true;
+
+      } catch (error) {
+        console.error(error);
+        return false;
+
+      } finally {
+        updateProgress();
+      }
+    }
+
+    async function startLoading() {
+
+      await Promise.all(
+        assets.map(url => downloadAsset(url))
+      );
+
+      percentage.textContent = "%100";
+      progress.style.width = "100%";
+
+      await new Promise(resolve =>
+        setTimeout(resolve, 700)
+      );
+
+      screen.classList.add("hide");
+
+      setTimeout(() => {
+        window.location.replace("/home");
+      }, 800);
+    }
+
+    startLoading();
   </script>
-</head>
-<body>
-  <p>İnci & Mert ❤️</p>
-  <p>Bizim küçük dünyamıza hoş geldin!</p>
-  <a href="/home">Hikâyemize göz at</a>
+
 </body>
 </html>
