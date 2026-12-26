@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>İnci & Mert • 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --turq-bright: #1cb5b9;
+      --turq-main: #1296a2;
+      --turq-deep: #0b6e7c;
+
+      --surface-card: #daf3f2;
+      --surface-soft: #c7eae8;
+      --surface-elevated: #e7f8f7;
+      --surface-polaroid: #f3f1e7;
+
+      --yellow-soft: #fae588;
+      --yellow-main: #f6c945;
+      --yellow-deep: #dfa91c;
+
+      --border-soft: #9fd8d6;
+      --text-main: #0c333a;
+      --text-muted: #2f616a;
+
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-card: 0 12px 28px rgba(8, 76, 88, 0.22);
+      --shadow-dock: 0 10px 26px rgba(8, 76, 88, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: linear-gradient(155deg, var(--turq-bright) 0%, var(--turq-main) 55%, var(--turq-deep) 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 16px 104px;
+    }
+
+    /* Üst Başlık */
+    .top-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--surface-card);
+      border: 2px solid var(--yellow-main);
+      box-shadow: 0 6px 16px rgba(8, 76, 88, 0.18);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--yellow-deep);
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-year {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-main);
+      background: var(--yellow-main);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Sahne Alanı */
+    .stage-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .scene {
+      display: none;
+    }
+
+    .scene.active {
+      display: block;
+      animation: fadeUp 0.24s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 26px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-main);
+      background: var(--yellow-soft);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 8px;
+      max-width: 540px;
+      margin-inline: auto;
+      line-height: 1.55;
+    }
+
+    /* ================= SAHNE 1: KAR KÜRESİ ================= */
+    .globe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .globe-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .snow-globe {
+      position: relative;
+      width: min(295px, 76vw);
+      height: min(295px, 76vw);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #189fb0 0%, #68cfc9 62%, #cdeeed 100%);
+      border: 5px solid var(--yellow-soft);
+      box-shadow:
+        inset 0 12px 24px rgba(231, 248, 247, 0.55),
+        0 14px 28px rgba(8, 76, 88, 0.24);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .snow-globe.shaking {
+      animation: globeShake 0.42s ease-in-out;
+    }
+
+    @keyframes globeShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+      75% { transform: rotate(-3deg); }
+    }
+
+    .globe-scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #globeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .globe-gloss {
+      position: absolute;
+      top: 9%;
+      left: 14%;
+      width: 30%;
+      height: 16%;
+      border-radius: 50%;
+      background: rgba(231, 248, 247, 0.45);
+      transform: rotate(-28deg);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .globe-base {
+      margin-top: -16px;
+      width: min(236px, 66vw);
+      padding: 12px 14px;
+      border-radius: 14px 14px 22px 22px;
+      background: linear-gradient(135deg, var(--yellow-main), var(--yellow-deep));
+      box-shadow: 0 10px 20px rgba(8, 76, 88, 0.24);
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .plaque {
+      background: var(--surface-elevated);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--text-main);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .globe-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .counter-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .counter-toggle-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill-toggle {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-toggle.active {
+      background: var(--yellow-main);
+      border-color: var(--yellow-deep);
+      color: var(--text-main);
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-cell {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+
+    .time-num {
+      display: block;
+      font-size: clamp(1.3rem, 3.2vw, 1.75rem);
+      font-weight: 800;
+      color: var(--turq-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 14px;
+      border: 2px solid var(--yellow-deep);
+      background: linear-gradient(135deg, var(--yellow-main), #f3be2d);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(8, 76, 88, 0.2);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= SAHNE 2: WRAPPED ================= */
+    .wrapped-card {
+      text-align: center;
+      padding: 42px 24px;
+      background: linear-gradient(145deg, var(--surface-card) 0%, #c6ebe8 55%, #f5ecc2 100%);
+      border: 2px solid var(--yellow-main);
+    }
+
+    .wrapped-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--yellow-soft);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .wrapped-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6.5vw, 3.9rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 14px;
+      color: var(--turq-deep);
+    }
+
+    .wrapped-desc {
+      max-width: 500px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .wrapped-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .wrapped-chip {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-soft);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .wrapped-cta {
+      padding: 15px 34px;
+      font-size: 1.02rem;
+      border-radius: 16px;
+    }
+
+    /* ================= SAHNE 3: FOTOĞRAFLI POLAROİD ANILAR ================= */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .polaroid-card {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease;
+    }
+
+    .polaroid-card.flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 12px 12px 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 22px rgba(8, 76, 88, 0.14);
+    }
+
+    .polaroid-front {
+      background: var(--surface-polaroid);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .polaroid-img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #a7dfdc, #f6e298);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      gap: 6px;
+      color: var(--text-main);
+    }
+
+    .polaroid-placeholder span {
+      font-size: 1.8rem;
+    }
+
+    .polaroid-placeholder small {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      line-height: 1.15;
+      text-align: center;
+      margin-top: 10px;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .polaroid-back {
+      background: linear-gradient(145deg, var(--surface-soft), #f5eac0);
+      border: 2px solid var(--yellow-main);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      gap: 10px;
+    }
+
+    .polaroid-date {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--turq-deep);
+      background: var(--surface-elevated);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .polaroid-note {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+
+    /* ================= SAHNE 4: 2027 KAZI-KAZAN ================= */
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .scratch-card {
+      position: relative;
+      height: 175px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--border-soft);
+      background: linear-gradient(145deg, #f4ebc4, var(--surface-elevated));
+      user-select: none;
+    }
+
+    .scratch-prize {
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      z-index: 1;
+    }
+
+    .prize-icon {
+      font-size: 1.9rem;
+    }
+
+    .prize-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .prize-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      max-width: 270px;
+    }
+
+    .prize-tag {
+      margin-top: 3px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--turq-deep);
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .scratch-card.revealed {
+      border-color: var(--yellow-main);
+    }
+
+    .scratch-card.revealed .scratch-canvas {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ================= ALTTA TEK SATIR SEKME ÇUBUĞU ================= */
+    .bottom-dock {
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, calc(100% - 20px));
+      background: var(--surface-card);
+      border: 2px solid var(--yellow-main);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: var(--shadow-dock);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: clamp(0.72rem, 2.7vw, 0.86rem);
+      font-weight: 700;
+      padding: 11px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--yellow-main), #f2be2e);
+      color: var(--text-main);
+      box-shadow: 0 4px 12px rgba(8, 76, 88, 0.2);
+    }
+
+    @media (max-width: 800px) {
+      .globe-grid,
+      .coupon-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+      .nav-icon {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .polaroid-grid {
+        grid-template-columns: 1fr;
+        max-width: 310px;
+        margin-inline: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Üst Başlık -->
+    <header class="top-brand">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span class="brand-title" id="brandTitle">İnci & Mert</span>
+        <span class="brand-year">2027</span>
+      </div>
+    </header>
+
+    <main class="stage-container">
+      <!-- SAHNE 1: KAR KÜRESİ -->
+      <section class="scene active" id="scene-globe">
+        <div class="card">
+          <div class="globe-grid">
+            <div class="globe-wrap">
+              <div class="snow-globe" id="snowGlobe" title="Sallamak için dokun">
+                <svg class="globe-scene-svg" viewBox="0 0 320 320" fill="none">
+                  <circle cx="232" cy="78" r="24" fill="#f6c945"/>
+                  <circle cx="232" cy="78" r="38" fill="#fae588" fill-opacity="0.38"/>
+                  <polygon points="74,225 98,156 122,225" fill="#0b6e7c"/>
+                  <polygon points="80,196 98,142 116,196" fill="#1296a2"/>
+                  <polygon points="212,225 234,166 256,225" fill="#0b6e7c"/>
+                  <polygon points="218,198 234,152 250,198" fill="#1296a2"/>
+                  <ellipse cx="160" cy="274" rx="146" ry="62" fill="#e5f7f6"/>
+                  <g transform="translate(130, 174)">
+                    <ellipse cx="30" cy="44" rx="22" ry="27" fill="#132a2e"/>
+                    <ellipse cx="30" cy="48" rx="14" ry="20" fill="#ebf7f6"/>
+                    <circle cx="30" cy="18" r="16" fill="#132a2e"/>
+                    <circle cx="24" cy="16" r="2.6" fill="#ebf7f6"/>
+                    <circle cx="36" cy="16" r="2.6" fill="#ebf7f6"/>
+                    <circle cx="24.5" cy="16" r="1.2" fill="#0f172a"/>
+                    <circle cx="36.5" cy="16" r="1.2" fill="#0f172a"/>
+                    <polygon points="26,22 34,22 30,27" fill="#f59e0b"/>
+                    <rect x="16" y="29" width="28" height="7" rx="3.5" fill="#f6c945"/>
+                    <rect x="34" y="33" width="7" height="17" rx="3" fill="#dfa91c"/>
+                    <ellipse cx="22" cy="70" rx="6" ry="3" fill="#f59e0b"/>
+                    <ellipse cx="38" cy="70" rx="6" ry="3" fill="#f59e0b"/>
+                  </g>
+                </svg>
+                <canvas id="globeCanvas"></canvas>
+                <div class="globe-gloss"></div>
+              </div>
+              <div class="globe-base">
+                <div class="plaque" id="globeQuote">2027'de de en güzel yer senin yanın.</div>
+              </div>
+            </div>
+
+            <div class="globe-info">
+              <div>
+                <span class="eyebrow">2027 Kış Masalı</span>
+                <h1 class="section-title" id="heroTitle">Hoş Geldin 2027</h1>
+                <p class="section-sub" style="margin-inline: 0; text-align: left;" id="heroSub"></p>
+              </div>
+
+              <div class="counter-box">
+                <div class="counter-toggle-row">
+                  <button class="pill-toggle active" id="modeNewYear">2027'ye Kalan</button>
+                  <button class="pill-toggle" id="modeTogether">Bizim Süremiz</button>
+                </div>
+                <div class="time-grid">
+                  <div class="time-cell">
+                    <span class="time-num" id="tDays">00</span>
+                    <span class="time-label">Gün</span>
+                  </div>
+                  <div class="time-cell">
+                    <span class="time-num" id="tHours">00</span>
+                    <span class="time-label">Saat</span>
+                  </div>
+                  <div class="time-cell">
+                    <span class="time-num" id="tMins">00</span>
+                    <span class="time-label">Dakika</span>
+                  </div>
+                  <div class="time-cell">
+                    <span class="time-num" id="tSecs">00</span>
+                    <span class="time-label">Saniye</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAHNE 2: WRAPPED -->
+      <section class="scene" id="scene-wrapped">
+        <div class="card wrapped-card">
+          <div class="wrapped-badge">✨ İnci & Mert Özel Özet</div>
+          <h2 class="wrapped-title" id="wrappedTitle">2024 – 2026 Wrapped</h2>
+          <p class="wrapped-desc" id="wrappedDesc"></p>
+          <div class="wrapped-chips" id="wrappedChips"></div>
+          <a class="btn-primary wrapped-cta" id="wrappedLinkBtn" href="#">
+            Wrapped'a Git →
+          </a>
+        </div>
+      </section>
+
+      <!-- SAHNE 3: POLAROİD ANILAR -->
+      <section class="scene" id="scene-memories">
+        <div class="card">
+          <div class="section-head">
+            <span class="eyebrow">Polaroid Köşesi</span>
+            <h2 class="section-title">Anılarımız</h2>
+            <p class="section-sub">2026 daki değerli anılarımız...</p>
+          </div>
+
+          <div class="polaroid-grid" id="polaroidGrid"></div>
+        </div>
+      </section>
+
+      <!-- SAHNE 4: 2027 KAZI-KAZAN KUPONLARI -->
+      <section class="scene" id="scene-coupons">
+        <div class="card">
+          <div class="section-head">
+            <span class="eyebrow">2027 Sürprizleri</span>
+            <h2 class="section-title">2027 Kazı-Kazan</h2>
+            <p class="section-sub">Sana hediyelerim bu kadar mı sanıyorsun? Hadi İnci Zeynep kazı ve diğer hediyelerimi gör...</p>
+          </div>
+
+          <div class="coupon-grid" id="couponGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ALTTA TEK SATIR SEKME ÇUBUĞU -->
+  <nav class="bottom-dock" role="tablist" aria-label="Bölümler">
+    <button class="nav-btn active" data-scene="globe"><span class="nav-icon">❄️</span>Kar Küresi</button>
+    <button class="nav-btn" data-scene="wrapped"><span class="nav-icon">✨</span>Wrapped</button>
+    <button class="nav-btn" data-scene="memories"><span class="nav-icon">📸</span>Anılar</button>
+    <button class="nav-btn" data-scene="coupons"><span class="nav-icon">🎁</span>Kazı-Kazan</button>
+  </nav>
+
+  <script>
+    /* ================================================================
+       SITE_CONFIG — TÜM AYARLAR, LİNKLER VE FOTOĞRAFLAR
+    ================================================================ */
+    const SITE_CONFIG = {
+      coupleName: "İnci & Mert",
+      heroTitle: "Hoş Geldin 2027",
+      heroSubtitle: "Kar küresine dokunarak yeni notlar çıkarabilir, 2027 geri sayımını ve 19 Eylül 2024'ten beri geçen süremizi takip edebilirsin.",
+      anniversaryDate: "2024-09-19T19:00:00",
+      targetNewYear: "2027-01-01T00:00:00",
+
+      /* WRAPPED AYARLARI */
+      wrappedTitle: "2024 – 2026 Wrapped Hazır!!",
+      wrappedDescription: "En çok dinlediğimiz şarkılar, birlikte gezdiğimiz yerler ve bizim hikayemizin tüm özeti seni bekliyor...",
+      wrappedUrl: "https://incimert.com/wrapped", // <-- Kendi Wrapped linkini buraya yaz
+      wrappedOpenInNewTab: false,
+      wrappedTags: ["🎵 Top 5 Şarkımız", "📍 Favori Yerlerimiz", "💛 2024–2026"],
+
+      /* KAR KÜRESİ SÖZLERİ */
+      globeQuotes: [
+        "2027'de de en güzel yer senin yanın.",
+        "Mert Pengüyü çok özledi...",
+        "19 Eylül 2024'ten beri her gün daha güzel.",
+        "Kış soğuk olabilir ama seninle hep sıcak.",
+        "Yeni yılda yeni anılar, aynı biz."
+      ],
+
+      /* ==============================================================
+         POLAROİD FOTOĞRAFLARIN
+         - img: Fotoğrafının dosya yolu (örn: "fotograflar/ani1.jpg")
+                veya internet linki.
+         - position: Fotoğrafta yüzler üstte kalıyorsa "top",
+                     ortadaysa "center", alttaysa "bottom" yaz.
+         - Yeni fotoğraf eklemek için bir bloğu kopyalayıp alta yapıştır.
+      ============================================================== */
+      memories: [
+        {
+          img: "fotograflar/1.jpg",
+          position: "center",
+          caption: "",
+          date: "1 Ocak 2026",
+          note: "Festival Park"
+        },
+        {
+          img: "fotograflar/2.jpg",
+          position: "center",
+          caption: "",
+          date: "4 Şubat 2026",
+          note: "Primemall Arkasındaki Park"
+        },
+        {
+          img: "fotograflar/3.jpg",
+          position: "center",
+          caption: "",
+          date: "12 Şubat 2026",
+          note: "Akkent Camii"
+        },
+        {
+          img: "fotograflar/4.jpg",
+          position: "center",
+          caption: "",
+          date: "23 Ocak 2026",
+          note: "Sankopark AVM"
+        },
+        {
+          img: "fotograflar/5.jpg",
+          position: "center",
+          caption: "",
+          date: "29 Ekim 2026",
+          note: "Primemall AVM"
+        },
+        {
+          img: "fotograflar/6.jpg",
+          position: "center",
+          caption: "",
+          date: "21 Aralık 2026",
+          note: "Primemall AVM"
+        }
+      ],
+
+      /* 2027 KAZI-KAZAN KUPONLARI */
+      coupons: [
+        {
+          icon: "💋",
+          title: "Öpcükk",
+          desc: "Tebrikler! Bir adet öpcük kazandınnn!!",
+          tag: "İnci & Mert"
+        },
+        {
+          icon: "🍫",
+          title: "Caramioooo!!!!",
+          desc: "Benden bir adet Caramio kazandınnnnnn...",
+          tag: "İnci & Mert"
+        },
+        {
+          icon: "🚫",
+          title: "Boş..",
+          desc: "Maalesef bu kazı kazandan birşey çıkmadı...",
+          tag: "İnci & Mert"
+        },
+        {
+          icon: "☕",
+          title: "Kahve!!",
+          desc: "Dilediğin bir gün kullanmak üzere bir kahve kazandınnn!!",
+          tag: "İnci & Mert"
+        }
+      ]
+    };
+
+    /* ================= BAŞLANGIÇ METİNLERİ ================= */
+    document.getElementById("brandTitle").textContent = SITE_CONFIG.coupleName;
+    document.getElementById("heroTitle").textContent = SITE_CONFIG.heroTitle;
+    document.getElementById("heroSub").textContent = SITE_CONFIG.heroSubtitle;
+    document.getElementById("wrappedTitle").textContent = SITE_CONFIG.wrappedTitle;
+    document.getElementById("wrappedDesc").textContent = SITE_CONFIG.wrappedDescription;
+
+    const wrappedBtn = document.getElementById("wrappedLinkBtn");
+    wrappedBtn.href = SITE_CONFIG.wrappedUrl;
+    if (SITE_CONFIG.wrappedOpenInNewTab) {
+      wrappedBtn.target = "_blank";
+      wrappedBtn.rel = "noopener noreferrer";
+    }
+
+    const chipsWrap = document.getElementById("wrappedChips");
+    SITE_CONFIG.wrappedTags.forEach(tag => {
+      const span = document.createElement("span");
+      span.className = "wrapped-chip";
+      span.textContent = tag;
+      chipsWrap.appendChild(span);
+    });
+
+    /* ================= SEKME GEÇİŞLERİ ================= */
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const scenes = document.querySelectorAll(".scene");
+    let activeScene = "globe";
+
+    function switchScene(sceneName) {
+      activeScene = sceneName;
+      navButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.scene === sceneName));
+      scenes.forEach(sc => sc.classList.toggle("active", sc.id === `scene-${sceneName}`));
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      if (sceneName === "globe") startGlobeLoop();
+      else stopGlobeLoop();
+
+      if (sceneName === "coupons") requestAnimationFrame(resizeAllScratchCanvases);
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => switchScene(btn.dataset.scene));
+    });
+
+    /* ================= HAFİF KAR KÜRESİ ANİMASYONU ================= */
+    const globeEl = document.getElementById("snowGlobe");
+    const globeCanvas = document.getElementById("globeCanvas");
+    const gCtx = globeCanvas.getContext("2d");
+    const quoteEl = document.getElementById("globeQuote");
+    let quoteIndex = 0;
+    let globeParticles = [];
+    let globeRafId = null;
+
+    function setupGlobeCanvas() {
+      const size = globeEl.clientWidth || 280;
+      globeCanvas.width = size;
+      globeCanvas.height = size;
+      globeParticles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * size,
+        y: Math.random() * size,
+        r: Math.random() * 2.2 + 1.2,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: Math.random() * 0.75 + 0.35
+      }));
+    }
+
+    function shakeGlobe() {
+      globeEl.classList.remove("shaking");
+      void globeEl.offsetWidth;
+      globeEl.classList.add("shaking");
+
+      for (let i = 0; i < globeParticles.length; i++) {
+        const p = globeParticles[i];
+        p.vx = (Math.random() - 0.5) * 6;
+        p.vy = (Math.random() - 0.7) * 6;
+      }
+
+      quoteIndex = (quoteIndex + 1) % SITE_CONFIG.globeQuotes.length;
+      quoteEl.textContent = SITE_CONFIG.globeQuotes[quoteIndex];
+    }
+
+    function renderGlobeFrame() {
+      if (activeScene !== "globe" || document.hidden) {
+        globeRafId = null;
+        return;
+      }
+
+      const w = globeCanvas.width;
+      const h = globeCanvas.height;
+      gCtx.clearRect(0, 0, w, h);
+      gCtx.fillStyle = "rgba(235, 250, 249, 0.9)";
+
+      for (let i = 0; i < globeParticles.length; i++) {
+        const p = globeParticles[i];
+        p.vx *= 0.98;
+        p.vy = Math.min(1.25, p.vy * 0.98 + 0.035);
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.y > h) { p.y = 4; p.x = Math.random() * w; }
+        if (p.x > w) p.x = 0;
+        if (p.x < 0) p.x = w;
+
+        gCtx.beginPath();
+        gCtx.arc(p.x, p.y, p.r, 0, 6.283);
+        gCtx.fill();
+      }
+
+      globeRafId = requestAnimationFrame(renderGlobeFrame);
+    }
+
+    function startGlobeLoop() {
+      if (!globeRafId) globeRafId = requestAnimationFrame(renderGlobeFrame);
+    }
+
+    function stopGlobeLoop() {
+      if (globeRafId) {
+        cancelAnimationFrame(globeRafId);
+        globeRafId = null;
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopGlobeLoop();
+      else if (activeScene === "globe") startGlobeLoop();
+    });
+
+    setupGlobeCanvas();
+    startGlobeLoop();
+    globeEl.addEventListener("click", shakeGlobe);
+
+    /* ================= SAYAÇ (2027 & 19 EYLÜL 2024) ================= */
+    let counterMode = "newYear";
+    const modeNewYearBtn = document.getElementById("modeNewYear");
+    const modeTogetherBtn = document.getElementById("modeTogether");
+
+    modeNewYearBtn.addEventListener("click", () => {
+      counterMode = "newYear";
+      modeNewYearBtn.classList.add("active");
+      modeTogetherBtn.classList.remove("active");
+      updateCounter();
+    });
+
+    modeTogetherBtn.addEventListener("click", () => {
+      counterMode = "together";
+      modeTogetherBtn.classList.add("active");
+      modeNewYearBtn.classList.remove("active");
+      updateCounter();
+    });
+
+    function updateCounter() {
+      const now = Date.now();
+      const diffMs = counterMode === "newYear"
+        ? Math.max(0, new Date(SITE_CONFIG.targetNewYear).getTime() - now)
+        : Math.max(0, now - new Date(SITE_CONFIG.anniversaryDate).getTime());
+
+      const totalSec = Math.floor(diffMs / 1000);
+      document.getElementById("tDays").textContent = String(Math.floor(totalSec / 86400)).padStart(2, "0");
+      document.getElementById("tHours").textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+      document.getElementById("tMins").textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      document.getElementById("tSecs").textContent = String(totalSec % 60).padStart(2, "0");
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    /* ================= FOTOĞRAFLI POLAROİD ANILAR ================= */
+    const polaroidGrid = document.getElementById("polaroidGrid");
+
+    function createPlaceholder(pathText) {
+      const box = document.createElement("div");
+      box.className = "polaroid-placeholder";
+      box.innerHTML = `<span>📷</span><small>${pathText || "Fotoğraf yolu ekle"}</small>`;
+      return box;
+    }
+
+    SITE_CONFIG.memories.forEach(mem => {
+      const card = document.createElement("div");
+      card.className = "polaroid-card";
+
+      card.innerHTML = `
+        <div class="polaroid-inner">
+          <div class="polaroid-face polaroid-front">
+            <div class="polaroid-img"></div>
+            <div class="polaroid-caption">${mem.caption}</div>
+          </div>
+          <div class="polaroid-face polaroid-back">
+            <span class="polaroid-date">${mem.date}</span>
+            <p class="polaroid-note">${mem.note}</p>
+          </div>
+        </div>
+      `;
+
+      const imgBox = card.querySelector(".polaroid-img");
+      if (mem.img) {
+        const imgEl = document.createElement("img");
+        imgEl.src = mem.img;
+        imgEl.alt = mem.caption;
+        imgEl.loading = "lazy";
+        imgEl.style.objectPosition = mem.position || "center";
+        imgEl.onerror = () => {
+          imgBox.innerHTML = "";
+          imgBox.appendChild(createPlaceholder(mem.img));
+        };
+        imgBox.appendChild(imgEl);
+      } else {
+        imgBox.appendChild(createPlaceholder("SITE_CONFIG → img"));
+      }
+
+      card.addEventListener("click", () => card.classList.toggle("flipped"));
+      polaroidGrid.appendChild(card);
+    });
+
+    /* ================= 2027 KAZI-KAZAN KUPONLARI ================= */
+    const couponGrid = document.getElementById("couponGrid");
+    const scratchControllers = [];
+
+    function paintFoil(canvas) {
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      if (!w || !h) return;
+
+      ctx.globalCompositeOperation = "source-over";
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#15a8ae");
+      grad.addColorStop(0.55, "#1996a4");
+      grad.addColorStop(1, "#f2c649");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "#0c333a";
+      ctx.font = "800 15px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✨ Kazımak İçin Sürükle ✨", w / 2, h / 2);
+    }
+
+    function createScratchCard(coupon) {
+      const card = document.createElement("div");
+      card.className = "scratch-card";
+      card.innerHTML = `
+        <div class="scratch-prize">
+          <div class="prize-icon">${coupon.icon}</div>
+          <div class="prize-title">${coupon.title}</div>
+          <div class="prize-desc">${coupon.desc}</div>
+          <div class="prize-tag">${coupon.tag}</div>
+        </div>
+        <canvas class="scratch-canvas"></canvas>
+      `;
+
+      const canvas = card.querySelector("canvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      let drawing = false;
+
+      function initSize() {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        if (canvas.width === Math.floor(rect.width) && canvas.height === Math.floor(rect.height) && card.dataset.ready) return;
+        canvas.width = Math.floor(rect.width);
+        canvas.height = Math.floor(rect.height);
+        card.dataset.ready = "1";
+        if (!card.classList.contains("revealed")) paintFoil(canvas);
+      }
+
+      function scratchAt(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(clientX - rect.left, clientY - rect.top, 24, 0, 6.283);
+        ctx.fill();
+      }
+
+      function checkReveal() {
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        const stride = 64;
+        for (let i = 3; i < data.length; i += stride) {
+          if (data[i] < 128) cleared++;
+        }
+        if (cleared / (data.length / stride) > 0.42) {
+          card.classList.add("revealed");
+        }
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        scratchAt(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (drawing) scratchAt(e.clientX, e.clientY);
+      });
+
+      const stopDraw = () => {
+        if (!drawing) return;
+        drawing = false;
+        checkReveal();
+      };
+
+      canvas.addEventListener("pointerup", stopDraw);
+      canvas.addEventListener("pointercancel", stopDraw);
+
+      couponGrid.appendChild(card);
+      scratchControllers.push({ resize: initSize });
+    }
+
+    SITE_CONFIG.coupons.forEach(createScratchCard);
+
+    function resizeAllScratchCanvases() {
+      scratchControllers.forEach(ctrl => ctrl.resize());
+    }
+
+    window.addEventListener("resize", () => {
+      if (activeScene === "coupons") resizeAllScratchCanvases();
+    });
+  </script>
+</body>
+</html>

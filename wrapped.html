@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>İnci &amp; Mert • 2024–2026 Wrapped</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       TEMEL AYARLAR & SIFIRLAMA (MOBİL WEBVIEW GÜVENLİ - ZERO filter: blur())
+    ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --font-display: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-hand: 'Caveat', Georgia, cursive;
+      --text-main: #ffffff;
+      --text-soft: rgba(255, 255, 255, 0.80);
+      --text-muted: rgba(255, 255, 255, 0.58);
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #090612;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       0. BAŞLANGIÇ KİLİT EKRANI (#lockScreen)
+    ========================================================================= */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(236, 72, 153, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 82% 82%, rgba(139, 92, 246, 0.34) 0%, transparent 54%),
+        linear-gradient(160deg, #1b0b2e 0%, #0b0616 55%, #1d091f 100%);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #lockScreen.is-hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 370px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 22px 20px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, rgba(36, 18, 56, 0.90) 0%, rgba(17, 10, 29, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fbcfe8;
+      background: rgba(236, 72, 153, 0.18);
+      border: 1px solid rgba(244, 114, 182, 0.38);
+      margin-bottom: 16px;
+    }
+
+    .lock-photo-box {
+      width: min(195px, 48vw);
+      aspect-ratio: 4 / 5;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      position: relative;
+    }
+
+    .lock-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 6.2vw, 2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff 0%, #f9a8d4 48%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .lock-sub {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-soft);
+      max-width: 290px;
+      margin-bottom: 20px;
+    }
+
+    #startBtn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      width: 100%;
+      max-width: 260px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.44);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    #startBtn:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================================================
+       REELS / TIKTOK DİKEY KAYDIRMA KONTEYNERİ
+    ========================================================================= */
+    #reelsContainer {
+      width: 100%;
+      height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    #reelsContainer::-webkit-scrollbar {
+      display: none;
+    }
+
+    #reelsContainer.is-locked {
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .slide {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 18px;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       SLAYT ARKA PLAN TEMALARI (GPU-GÜVENLİ GRADYANLAR - BLUR YOK)
+    ========================================================================= */
+    .bg-intro {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(236, 72, 153, 0.34) 0%, transparent 56%),
+        radial-gradient(circle at 20% 82%, rgba(124, 58, 237, 0.32) 0%, transparent 54%),
+        linear-gradient(165deg, #170826 0%, #090512 60%, #1c081c 100%);
+    }
+    .bg-prep-rose {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(244, 63, 94, 0.30) 0%, transparent 56%),
+        linear-gradient(170deg, #1e0814 0%, #090510 100%);
+    }
+    .bg-date {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(244, 114, 182, 0.32) 0%, transparent 54%),
+        radial-gradient(circle at 18% 82%, rgba(168, 85, 247, 0.28) 0%, transparent 54%),
+        linear-gradient(160deg, #1a0924 0%, #0a0614 55%, #1d0919 100%);
+    }
+    .bg-prep-memories {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(245, 158, 11, 0.26) 0%, transparent 56%),
+        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.22) 0%, transparent 52%),
+        linear-gradient(170deg, #1d100a 0%, #090612 100%);
+    }
+    .bg-prep-meetings {
+      background:
+        radial-gradient(circle at 50% 32%, rgba(56, 189, 248, 0.28) 0%, transparent 56%),
+        linear-gradient(170deg, #091728 0%, #080614 100%);
+    }
+    .bg-year-2024 {
+      background:
+        radial-gradient(circle at 22% 20%, rgba(244, 63, 94, 0.35) 0%, transparent 52%),
+        radial-gradient(circle at 82% 82%, rgba(236, 72, 153, 0.28) 0%, transparent 54%),
+        linear-gradient(160deg, #240819 0%, #0b0512 60%, #1c0918 100%);
+    }
+    .bg-year-2025 {
+      background:
+        radial-gradient(circle at 22% 20%, rgba(139, 92, 246, 0.36) 0%, transparent 54%),
+        radial-gradient(circle at 82% 82%, rgba(6, 182, 212, 0.28) 0%, transparent 54%),
+        linear-gradient(160deg, #130b2b 0%, #070a18 60%, #081c28 100%);
+    }
+    .bg-year-2026 {
+      background:
+        radial-gradient(circle at 22% 20%, rgba(16, 185, 129, 0.32) 0%, transparent 54%),
+        radial-gradient(circle at 82% 82%, rgba(245, 158, 11, 0.28) 0%, transparent 54%),
+        linear-gradient(160deg, #07211a 0%, #070d12 60%, #1d1508 100%);
+    }
+    .bg-whatsapp {
+      background:
+        radial-gradient(circle at 20% 22%, rgba(34, 197, 94, 0.30) 0%, transparent 54%),
+        radial-gradient(circle at 82% 80%, rgba(16, 185, 129, 0.24) 0%, transparent 54%),
+        linear-gradient(160deg, #061f15 0%, #070d12 60%, #091d19 100%);
+    }
+    .bg-songs {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.36) 0%, transparent 54%),
+        radial-gradient(circle at 82% 82%, rgba(236, 72, 153, 0.30) 0%, transparent 54%),
+        linear-gradient(160deg, #1a092e 0%, #0a0616 60%, #200a24 100%);
+    }
+    .bg-places {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.30) 0%, transparent 54%),
+        radial-gradient(circle at 82% 82%, rgba(236, 72, 153, 0.26) 0%, transparent 54%),
+        linear-gradient(160deg, #24100a 0%, #0c0714 60%, #1e0a1a 100%);
+    }
+    .bg-pengu {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.32) 0%, transparent 54%),
+        radial-gradient(circle at 82% 82%, rgba(244, 114, 182, 0.24) 0%, transparent 54%),
+        linear-gradient(160deg, #091c30 0%, #080917 60%, #190c24 100%);
+    }
+    .bg-letter-prep {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(225, 29, 72, 0.32) 0%, transparent 56%),
+        radial-gradient(circle at 82% 84%, rgba(168, 85, 247, 0.22) 0%, transparent 52%),
+        linear-gradient(170deg, #230715 0%, #0a040e 100%);
+    }
+    .bg-finale {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(225, 29, 72, 0.34) 0%, transparent 56%),
+        radial-gradient(circle at 20% 84%, rgba(168, 85, 247, 0.28) 0%, transparent 52%),
+        radial-gradient(circle at 84% 78%, rgba(245, 158, 11, 0.22) 0%, transparent 50%),
+        linear-gradient(165deg, #21081e 0%, #0a0513 58%, #1c081a 100%);
+    }
+
+    /* =========================================================================
+       TİPOGRAFİ & ORTAK BİLEŞENLER
+    ========================================================================= */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f5d0fe;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 12px;
+    }
+
+    .title-hero {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 11.5vw, 3.9rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      background: linear-gradient(125deg, #ffffff 0%, #f9a8d4 45%, #c084fc 85%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .hero-years {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 6vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #f5d0fe;
+      margin-bottom: 4px;
+    }
+
+    .hero-wrapped-tag {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 4.2vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 10px;
+    }
+
+    .title-lg {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 6.8vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .title-md {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 5.4vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: clamp(0.9rem, 3.6vw, 1.02rem);
+      line-height: 1.5;
+      color: var(--text-soft);
+      margin-top: 8px;
+      max-width: 330px;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.88), rgba(168, 85, 247, 0.88));
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .rank-badge.green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+    }
+
+    .rank-badge.amber {
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      box-shadow: 0 10px 26px rgba(249, 115, 22, 0.35);
+    }
+
+    /* Aşağı kaydırma oku */
+    .scroll-cue {
+      margin-top: 26px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: bounceDown 2s ease-in-out infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); opacity: 0.72; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+
+    /* Hazırlık ikon rozeti */
+    .prep-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* =========================================================================
+       SLAYT GİRİŞ ANİMASYONLARI (.is-active TETİKLER)
+    ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-pop {
+      opacity: 0;
+      transform: scale(0.84) translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    .slide.is-active .reveal,
+    .slide.is-active .reveal-pop {
+      opacity: 1;
+      transform: none;
+    }
+
+    .d1 { transition-delay: 0.10s; }
+    .d2 { transition-delay: 0.22s; }
+    .d3 { transition-delay: 0.34s; }
+    .d4 { transition-delay: 0.46s; }
+    .d5 { transition-delay: 0.58s; }
+
+    /* =========================================================================
+       FOTOĞRAF ÇERÇEVELERİ (3D AÇILI ÇIKIŞ + PARLAMA + YÜZ DOSTU HİZALAMA)
+    ========================================================================= */
+    .photo-slot {
+      width: 100%;
+      margin-top: 14px;
+      perspective: 1000px;
+    }
+
+    .photo-slot.size-lg {
+      height: clamp(200px, 34dvh, 290px);
+    }
+
+    .photo-slot.size-sq {
+      width: min(240px, 64vw);
+      height: min(240px, 64vw);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #271242 0%, #150b24 100%);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      transform: translateY(28px) rotateX(12deg) scale(0.92);
+      transition: opacity 0.72s ease 0.18s,
+                  transform 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    }
+
+    .slide.is-active .photo-frame,
+    .lock-photo-box .photo-frame {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) scale(1);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* Çapraz parlama (sheen) efekti */
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .slide.is-active .photo-frame::after {
+      animation: sheenSweep 1.15s ease 0.45s forwards;
+    }
+
+    @keyframes sheenSweep {
+      0% { left: -130%; }
+      100% { left: 160%; }
+    }
+
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(236, 72, 153, 0.26) 0%, transparent 55%),
+        radial-gradient(circle at 75% 78%, rgba(139, 92, 246, 0.26) 0%, transparent 55%),
+        linear-gradient(155deg, #24113d 0%, #120820 100%);
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       SLAYT 3: 19 EYLÜL 2024 PARÇALI TARİH & CANLI SAYAÇ
+    ========================================================================= */
+    .date-parts {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      perspective: 800px;
+    }
+
+    .date-part {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 9.4vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(110deg, #ffffff 0%, #f9a8d4 45%, #fde68a 70%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: translateY(24px) rotateX(-35deg);
+      transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.is-active .date-part {
+      opacity: 1;
+      transform: none;
+      animation: shimmerText 4s linear infinite;
+    }
+
+    .slide.is-active .date-part:nth-child(1) { transition-delay: 0.08s; }
+    .slide.is-active .date-part:nth-child(2) { transition-delay: 0.20s; }
+    .slide.is-active .date-part:nth-child(3) { transition-delay: 0.32s; }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .date-underline {
+      width: 0;
+      height: 3px;
+      border-radius: 99px;
+      margin: 8px auto 14px;
+      background: linear-gradient(90deg, transparent, #f472b6, #fde68a, transparent);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+
+    .slide.is-active .date-underline {
+      width: 190px;
+    }
+
+    .counter-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .counter-box {
+      padding: 10px 4px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .counter-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 4.8vw, 1.5rem);
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s ease;
+    }
+
+    .counter-num.pulse {
+      transform: scale(1.12);
+      color: #f9a8d4;
+    }
+
+    .counter-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================================================
+       SLAYT 5–8: TAM EKRAN GEÇMİŞ ANILAR
+    ========================================================================= */
+    .slide-memory {
+      padding: 0;
+    }
+
+    .memory-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(236, 72, 153, 0.25) 0%, transparent 55%),
+        radial-gradient(circle at 75% 75%, rgba(124, 58, 237, 0.28) 0%, transparent 55%),
+        linear-gradient(160deg, #1b0c2e 0%, #090612 100%);
+      overflow: hidden;
+    }
+
+    .memory-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transform: scale(1.08);
+      transition: transform 5.5s ease-out;
+    }
+
+    .slide.is-active .memory-bg img {
+      transform: scale(1);
+    }
+
+    .memory-date-pill {
+      position: absolute;
+      top: 24px;
+      left: 18px;
+      z-index: 3;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(12, 8, 22, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .memory-caption-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 72px 22px 34px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+      text-align: left;
+    }
+
+    .memory-caption-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 5.2vw, 1.65rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    /* =========================================================================
+       SLAYT 10–12: YILLIK İLK BULUŞMALAR
+    ========================================================================= */
+    .giant-year {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 15vw, 4.8rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #ffffff 0%, #f9a8d4 55%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .bg-year-2025 .giant-year {
+      background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 55%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .bg-year-2026 .giant-year {
+      background: linear-gradient(135deg, #ffffff 0%, #6ee7b7 55%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .meeting-note {
+      margin-top: 14px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-soft);
+      max-width: 320px;
+    }
+
+    /* =========================================================================
+       WHATSAPP BÖLÜMÜ (YAZIYOR BALONU, GERİ SAYIM, İLK 5)
+    ========================================================================= */
+    .typing-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 20px;
+      border-radius: 22px 22px 22px 6px;
+      background: rgba(34, 197, 94, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      margin-bottom: 20px;
+    }
+
+    .typing-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #86efac;
+      animation: typingBounce 1.3s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    .wa-spotlight-bubble {
+      width: 100%;
+      max-width: 320px;
+      padding: 24px 20px;
+      border-radius: 26px 26px 26px 6px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(6, 78, 59, 0.55));
+      border: 1px solid rgba(110, 231, 183, 0.42);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+      margin: 10px 0 18px;
+    }
+
+    .wa-word {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      font-weight: 800;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .wa-big-count {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 9.5vw, 3rem);
+      font-weight: 800;
+      color: #6ee7b7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wa-count-label {
+      font-size: 13.5px;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* İlk 5 Listeleri Ortak */
+    .top5-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .wa-row {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+    }
+
+    .wa-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .wa-row-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .wa-row-count {
+      font-size: 13px;
+      font-weight: 800;
+      color: #6ee7b7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wa-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+
+    .wa-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #10b981, #6ee7b7);
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    /* =========================================================================
+       ŞARKILAR & MEKANLAR KARTLARI + EKOLAYZER
+    ========================================================================= */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 22px;
+    }
+
+    .eq-bars span {
+      width: 4px;
+      border-radius: 4px;
+      background: linear-gradient(to top, #ec4899, #c084fc);
+      animation: eqPulse 0.85s ease-in-out infinite alternate;
+    }
+
+    .eq-bars span:nth-child(1) { height: 45%; animation-delay: 0.05s; }
+    .eq-bars span:nth-child(2) { height: 95%; animation-delay: 0.22s; }
+    .eq-bars span:nth-child(3) { height: 60%; animation-delay: 0.38s; }
+    .eq-bars span:nth-child(4) { height: 85%; animation-delay: 0.14s; }
+
+    .eq-bars.paused span {
+      animation: none;
+      height: 30%;
+    }
+
+    @keyframes eqPulse {
+      0% { transform: scaleY(0.32); }
+      100% { transform: scaleY(1); }
+    }
+
+    .media-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+      color: #ffffff;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    button.media-row {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button.media-row:active {
+      transform: scale(0.98);
+    }
+
+    button.media-row.is-playing {
+      background: rgba(236, 72, 153, 0.20);
+      border-color: rgba(244, 114, 182, 0.55);
+    }
+
+    .row-rank {
+      width: 22px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .row-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #221038;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .row-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .row-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .row-play-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(168, 85, 247, 0.26);
+      border: 1px solid rgba(216, 180, 254, 0.42);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    button.media-row.is-playing .row-play-btn {
+      background: linear-gradient(135deg, #ec4899, #a855f7);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .row-eq {
+      display: none;
+      height: 16px;
+      margin-right: 4px;
+    }
+
+    button.media-row.is-playing .row-eq {
+      display: inline-flex;
+    }
+
+    .song-hint {
+      font-size: 12.5px;
+      color: #e9d5ff;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       SAĞ ALT MİNİMAL SES KONTROL PİLİ & TOAST
+    ========================================================================= */
+    #audioPill {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(18, 10, 32, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #audioPill.is-visible {
+      display: inline-flex;
+    }
+
+    #audioPill .eq-bars {
+      height: 14px;
+      gap: 3px;
+    }
+
+    #audioPill .eq-bars span {
+      width: 3px;
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 68px;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 80;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(24, 12, 40, 0.94);
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      color: #fdf2f8;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================================
+       SLAYT 29: PENGÜ ÖZEL
+    ========================================================================= */
+    .pengu-bio {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      font-size: 14px;
+      line-height: 1.55;
+      color: #e0f2fe;
+    }
+
+    /* =========================================================================
+       SLAYT 31: İNTERAKTİF MÜHÜRLÜ ZARF & AÇILAN MEKTUP FİNALİ
+    ========================================================================= */
+    .letter-stage {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      min-height: 84dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Aşama 0: Sadece Mühürlü Zarf */
+    .envelope-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrap.is-gone {
+      opacity: 0;
+      transform: translateY(70px) scale(0.88);
+      pointer-events: none;
+    }
+
+    .envelope-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1000px;
+      touch-action: manipulation;
+    }
+
+    .env-body {
+      position: relative;
+      width: min(76vw, 276px);
+      height: min(50vw, 182px);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #6d1838 0%, #4a0e26 100%);
+      border: 1px solid rgba(253, 164, 175, 0.32);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.58), 0 0 40px rgba(225, 29, 72, 0.32);
+      animation: envFloat 3.2s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    .envelope-wrap.is-opening .env-body {
+      animation: none;
+    }
+
+    @keyframes envFloat {
+      0%, 100% { transform: translateY(0) rotate(-0.8deg); }
+      50% { transform: translateY(-9px) rotate(0.8deg); }
+    }
+
+    .env-peek-paper {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 14px;
+      bottom: 14px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fffdf7 0%, #f5e9d8 100%);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+      z-index: 1;
+    }
+
+    .envelope-wrap.is-opening .env-peek-paper {
+      transform: translateY(-54px);
+    }
+
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .env-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #881337 0%, #5c0f2b 100%);
+      clip-path: polygon(0 0, 50% 54%, 0 100%);
+    }
+
+    .env-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #881337 0%, #5c0f2b 100%);
+      clip-path: polygon(100% 0, 50% 54%, 100% 100%);
+    }
+
+    .env-bottom {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(0deg, #741536 0%, #9f1239 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #be123c 0%, #881337 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+    }
+
+    .envelope-wrap.is-opening .env-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .env-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fb7185 0%, #e11d48 58%, #881337 100%);
+      border: 2px solid rgba(255, 228, 230, 0.6);
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      z-index: 5;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .envelope-wrap.is-opening .env-seal {
+      transform: translate(-50%, -50%) scale(1.35);
+      opacity: 0;
+    }
+
+    .env-prompt {
+      margin-top: 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 241, 242, 0.88);
+      animation: promptPulse 2s ease-in-out infinite;
+      transition: opacity 0.3s ease;
+    }
+
+    .envelope-wrap.is-opening .env-prompt {
+      opacity: 0;
+    }
+
+    @keyframes promptPulse {
+      0%, 100% { opacity: 0.62; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    /* Aşama 2 & 3: Yükselip Açılan Mektup Kağıdı */
+    .letter-sheet-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(55px) scale(0.88);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 8;
+    }
+
+    .letter-sheet-wrap.is-risen {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .letter-paper-scroll {
+      width: 100%;
+      max-height: 76dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      border-radius: 20px;
+      scrollbar-width: none;
+      perspective: 1100px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52);
+    }
+
+    .letter-paper-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .letter-paper {
+      width: 100%;
+      border-radius: 20px;
+      background: linear-gradient(175deg, #fffdf7 0%, #f8efe2 100%);
+      border: 1px solid rgba(212, 178, 146, 0.55);
+      color: #3a2730;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .letter-top-half {
+      padding: 20px 20px 14px;
+      background: linear-gradient(180deg, #fffdf8 0%, #fbf3e7 100%);
+    }
+
+    .letter-salutation {
+      font-family: var(--font-hand);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #9f1239;
+      margin-bottom: 6px;
+    }
+
+    .letter-note {
+      font-size: 13.8px;
+      line-height: 1.62;
+      color: #3a2730;
+      font-weight: 500;
+    }
+
+    .letter-crease {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, rgba(139, 92, 70, 0.35), transparent);
+    }
+
+    /* Katlı başlayıp açılan alt yarı (İmza + %100 Kırpılmamış Fotoğraf) */
+    .letter-bottom-half {
+      padding: 12px 20px 20px;
+      background: linear-gradient(180deg, #f8ede0 0%, #f3e4d0 100%);
+      transform-origin: top center;
+      transform: rotateX(-95deg) scaleY(0.15);
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.6s ease 0.12s,
+                  max-height 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-sheet-wrap.is-unfolded .letter-bottom-half {
+      transform: rotateX(0deg) scaleY(1);
+      opacity: 1;
+      max-height: 1200px;
+    }
+
+    .letter-sign {
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #be123c;
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    /* KRİTİK DÜZELTME: Doğal en-boy oranını koruyan, 0 kırpmalı final fotoğraf çerçevesi */
+    .letter-photo-frame {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .letter-polaroid {
+      display: inline-block;
+      max-width: 100%;
+      padding: 7px;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(58, 39, 48, 0.22);
+    }
+
+    .letter-photo-frame img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 44dvh;
+      object-fit: contain;
+      border-radius: 12px;
+      margin: 0 auto;
+    }
+
+    .letter-photo-fallback {
+      width: 220px;
+      height: 160px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(236, 72, 153, 0.22) 0%, transparent 55%),
+        linear-gradient(155deg, #2d143d 0%, #170a24 100%);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Aşama 4: Final Butonları */
+    .finale-actions {
+      width: 100%;
+      max-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finale-actions.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .btn-finale-primary {
+      appearance: none;
+      -webkit-appearance: none;
+      border: none;
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.40);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-finale-primary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-finale-secondary {
+      width: 100%;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       KÜÇÜK EKRANLAR (YÜKSEKLİK <= 700px) İÇİN KOMPAKT UYARLAMA
+    ========================================================================= */
+    @media (max-height: 700px) {
+      .slide { padding: 14px 16px; }
+      .lock-card { padding: 16px; }
+      .lock-photo-box { width: min(155px, 42vw); margin-bottom: 12px; }
+      .lock-sub { margin-bottom: 14px; font-size: 12.5px; }
+      .photo-slot.size-lg { height: clamp(165px, 30dvh, 230px); margin-top: 10px; }
+      .photo-slot.size-sq { width: min(195px, 54vw); height: min(195px, 54vw); }
+      .top5-list { gap: 7px; margin-top: 10px; }
+      .wa-row, .media-row { padding: 8px 10px; }
+      .row-thumb { width: 36px; height: 36px; }
+      .letter-top-half { padding: 14px 16px 10px; }
+      .letter-bottom-half { padding: 10px 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       0. BAŞLANGIÇ KİLİT EKRANI
+  ========================================================================= -->
+  <div id="lockScreen" role="dialog" aria-modal="true" aria-label="Wrapped Başlangıç">
+    <div class="lock-card">
+      <div class="lock-pill">✨ İnci &amp; Mert</div>
+      <div class="lock-photo-box" id="slot-lock-photo"></div>
+      <h1 class="lock-title">2024–2026 Wrapped Hazır!</h1>
+      <p class="lock-sub">İki yıllık hikayemize, anılarımıza ve şarkılarımıza göz atmaya hazır mısın?</p>
+      <button type="button" id="startBtn">
+        <span>Hadi Başlayalım</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SAĞ ALT MİNİMAL SES KONTROL PİLİ & BİLDİRİM TOAST
+  ========================================================================= -->
+  <button type="button" id="audioPill" aria-label="Müziği duraklat veya devam ettir">
+    <span class="eq-bars" id="pillEq"><span></span><span></span><span></span></span>
+    <span id="pillIcon">❚❚</span>
+  </button>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <audio id="bgAudio" preload="none" loop></audio>
+
+  <!-- =========================================================================
+       31 SLAYTLIK REELS / TIKTOK KAYDIRMA KONTEYNERİ
+  ========================================================================= -->
+  <main id="reelsContainer" class="is-locked">
+
+    <!-- SLAYT 1: TİPOGRAFİK GİRİŞ -->
+    <section class="slide bg-intro" data-slide="1">
+      <div class="slide-inner">
+        <h1 class="title-hero reveal">İnci &amp; Mert</h1>
+        <div class="hero-years reveal d1">2024 – 2026</div>
+        <div class="hero-wrapped-tag reveal d2">Wrapped</div>
+        <button type="button" class="scroll-cue reveal d3" data-next="2" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 2: HAZIRLIK (TARİH) -->
+    <section class="slide bg-prep-rose" data-slide="2">
+      <div class="slide-inner">
+        <div class="prep-icon reveal-pop" aria-hidden="true">
+          <svg width="36" height="36" fill="none" stroke="#fda4af" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.35-9.33-8.36C.75 9.33 2.5 5 6.35 5c2.12 0 3.65 1.24 4.65 2.5C12 6.24 13.53 5 15.65 5 19.5 5 21.25 9.33 19.33 12.64 17 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">Her şeyin başladığı o gün...</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="3" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 3: 19 EYLÜL 2024 + CANLI SAYAÇ + FOTOĞRAF -->
+    <section class="slide bg-date" data-slide="3" data-trigger="date">
+      <div class="slide-inner">
+        <div class="date-parts" aria-label="19 Eylül 2024">
+          <span class="date-part">19</span>
+          <span class="date-part">Eylül</span>
+          <span class="date-part">2024</span>
+        </div>
+        <div class="date-underline"></div>
+        <div class="counter-grid reveal d2">
+          <div class="counter-box"><div class="counter-num" id="cnt-days">0</div><div class="counter-lbl">Gün</div></div>
+          <div class="counter-box"><div class="counter-num" id="cnt-hours">0</div><div class="counter-lbl">Saat</div></div>
+          <div class="counter-box"><div class="counter-num" id="cnt-mins">0</div><div class="counter-lbl">Dakika</div></div>
+          <div class="counter-box"><div class="counter-num" id="cnt-secs">0</div><div class="counter-lbl">Saniye</div></div>
+        </div>
+        <div class="photo-slot size-lg" id="slot-date-photo"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 4: HAZIRLIK (GEÇMİŞ ANILAR) -->
+    <section class="slide bg-prep-memories" data-slide="4">
+      <div class="slide-inner">
+        <div class="prep-icon reveal-pop" aria-hidden="true">
+          <svg width="36" height="36" fill="none" stroke="#fcd34d" stroke-width="2.1" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">Hadi biraz geçmişe dönelim!</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="5" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 5–8: 4 TAM EKRAN GEÇMİŞ ANI -->
+    <section class="slide slide-memory" data-slide="5" id="mem-slide-0"></section>
+    <section class="slide slide-memory" data-slide="6" id="mem-slide-1"></section>
+    <section class="slide slide-memory" data-slide="7" id="mem-slide-2"></section>
+    <section class="slide slide-memory" data-slide="8" id="mem-slide-3"></section>
+
+    <!-- SLAYT 9: HAZIRLIK (İLK BULUŞMALAR) -->
+    <section class="slide bg-prep-meetings" data-slide="9">
+      <div class="slide-inner">
+        <div class="prep-icon reveal-pop" aria-hidden="true">
+          <svg width="36" height="36" fill="none" stroke="#7dd3fc" stroke-width="2.1" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="3"/>
+            <path stroke-linecap="round" d="M8 3v4M16 3v4M3 10h18"/>
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">Peki her yıl ilk ne zaman buluştuk?</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="10" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 10–12: 2024, 2025, 2026 İLK BULUŞMALAR -->
+    <section class="slide bg-year-2024" data-slide="10" id="meet-slide-0"></section>
+    <section class="slide bg-year-2025" data-slide="11" id="meet-slide-1"></section>
+    <section class="slide bg-year-2026" data-slide="12" id="meet-slide-2"></section>
+
+    <!-- SLAYT 13: HAZIRLIK (WHATSAPP) -->
+    <section class="slide bg-whatsapp" data-slide="13">
+      <div class="slide-inner">
+        <div class="typing-bubble reveal-pop" aria-hidden="true">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+        <h2 class="title-lg reveal d1">En çok hangi kelimeleri yazdık?</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="14" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 14–16: WHATSAPP #3 -> #2 -> #1 -->
+    <section class="slide bg-whatsapp" data-slide="14" data-wa-spot="2" id="wa-spot-2"></section>
+    <section class="slide bg-whatsapp" data-slide="15" data-wa-spot="1" id="wa-spot-1"></section>
+    <section class="slide bg-whatsapp" data-slide="16" data-wa-spot="0" id="wa-spot-0"></section>
+
+    <!-- SLAYT 17: WHATSAPP İLK 5 -->
+    <section class="slide bg-whatsapp" data-slide="17" data-trigger="wa-top5">
+      <div class="slide-inner">
+        <h2 class="title-md reveal">En Çok Yazdıklarımız</h2>
+        <div class="top5-list" id="wa-top5-list"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 18: HAZIRLIK (ŞARKILAR) -->
+    <section class="slide bg-songs" data-slide="18">
+      <div class="slide-inner">
+        <div class="prep-icon reveal-pop" aria-hidden="true">
+          <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+        </div>
+        <h2 class="title-lg reveal d1">Bizi anlatan o şarkılar...</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="19" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 19–21: ŞARKILAR #3 -> #2 -> #1 -->
+    <section class="slide bg-songs" data-slide="19" data-song-idx="2" id="song-spot-2"></section>
+    <section class="slide bg-songs" data-slide="20" data-song-idx="1" id="song-spot-1"></section>
+    <section class="slide bg-songs" data-slide="21" data-song-idx="0" id="song-spot-0"></section>
+
+    <!-- SLAYT 22: ŞARKILAR İLK 5 (ETKİLEŞİMLİ) -->
+    <section class="slide bg-songs" data-slide="22" data-trigger="songs-top5">
+      <div class="slide-inner">
+        <h2 class="title-md reveal">En Çok Dinlediklerimiz</h2>
+        <p class="song-hint reveal d1">Dinlemek için şarkıya dokun</p>
+        <div class="top5-list" id="songs-top5-list"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 23: HAZIRLIK (MEKANLAR) -->
+    <section class="slide bg-places" data-slide="23">
+      <div class="slide-inner">
+        <div class="prep-icon reveal-pop" aria-hidden="true">
+          <svg width="36" height="36" fill="none" stroke="#fdba74" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/>
+            <circle cx="12" cy="11" r="2.5"/>
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">En çok nerelerdeydik?</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="24" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 24–26: MEKANLAR #3 -> #2 -> #1 (ZİYARET SAYISI YOK) -->
+    <section class="slide bg-places" data-slide="24" id="place-spot-2"></section>
+    <section class="slide bg-places" data-slide="25" id="place-spot-1"></section>
+    <section class="slide bg-places" data-slide="26" id="place-spot-0"></section>
+
+    <!-- SLAYT 27: MEKANLAR İLK 5 (ZİYARET SAYISI YOK) -->
+    <section class="slide bg-places" data-slide="27">
+      <div class="slide-inner">
+        <h2 class="title-md reveal">En Çok Gittiğimiz Mekanlar</h2>
+        <div class="top5-list" id="places-top5-list"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 28: HAZIRLIK (PENGÜ) -->
+    <section class="slide bg-pengu" data-slide="28">
+      <div class="slide-inner">
+        <div class="prep-icon reveal-pop" aria-hidden="true" style="font-size: 36px;">🐧</div>
+        <h2 class="title-lg reveal d1">Finalden önce çok özel bir misafirimiz var...</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="29" aria-label="Sonraki slayt">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 29: PENGÜ ÖZEL -->
+    <section class="slide bg-pengu" data-slide="29">
+      <div class="slide-inner">
+        <h2 class="title-lg reveal" id="pengu-name">Pengü 🐧</h2>
+        <div class="photo-slot size-lg" id="slot-pengu-photo"></div>
+        <div class="pengu-bio reveal d2" id="pengu-bio"></div>
+      </div>
+    </section>
+
+    <!-- SLAYT 30: HAZIRLIK (MEKTUP) -->
+    <section class="slide bg-letter-prep" data-slide="30">
+      <div class="slide-inner">
+        <div class="prep-icon reveal-pop" aria-hidden="true">
+          <svg width="38" height="38" fill="none" stroke="#fda4af" stroke-width="2.1" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 7l8.5 6 8.5-6"/>
+          </svg>
+        </div>
+        <h2 class="title-lg reveal d1">Mert'in sana bir mektubu var...</h2>
+        <button type="button" class="scroll-cue reveal d2" data-next="31" aria-label="Mektuba geç">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLAYT 31: İNTERAKTİF MÜHÜRLÜ ZARF & AÇILAN MEKTUP FİNALİ -->
+    <section class="slide bg-finale" data-slide="31">
+      <div class="slide-inner">
+        <div class="letter-stage">
+
+          <!-- Sadece Mühürlü Zarf -->
+          <div class="envelope-wrap" id="envelopeWrap">
+            <button type="button" class="envelope-btn" id="envelopeBtn" aria-label="Mektubu aç">
+              <div class="env-body">
+                <div class="env-peek-paper"></div>
+                <div class="env-pocket"></div>
+                <div class="env-bottom"></div>
+                <div class="env-flap"></div>
+                <div class="env-seal" aria-hidden="true">❤️</div>
+              </div>
+              <span class="env-prompt">Açmak için dokun</span>
+            </button>
+          </div>
+
+          <!-- Açılan Mektup Kağıdı -->
+          <div class="letter-sheet-wrap" id="letterSheetWrap" aria-hidden="true">
+            <div class="letter-paper-scroll">
+              <div class="letter-paper">
+                <div class="letter-top-half">
+                  <div class="letter-salutation">Canım Sevgilim,</div>
+                  <p class="letter-note" id="finale-note"></p>
+                </div>
+                <div class="letter-crease"></div>
+                <div class="letter-bottom-half">
+                  <div class="letter-sign">— Seni çok seven Mert ❤️</div>
+                  <div class="letter-photo-frame" id="slot-finale-photo"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Final Butonları -->
+            <div class="finale-actions" id="finaleActions">
+              <button type="button" class="btn-finale-primary" id="btnBackTop">↺ Başa Dön</button>
+              <a class="btn-finale-secondary" id="btnMainMenu" href="https://incimert.com">Ana Menü</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       MERKEZİ VERİ ALANI (EXACT WRAPPED_DATA)
+    ========================================================================= */
+    const WRAPPED_DATA = {
+      introAudio: "../music/lovesong.mp3",
+      introStartTime: 72,
+      anniversaryISO: "2024-09-19T19:00:00+03:00",
+      mainMenuUrl: "https://incimert.com",
+      heroPhoto: "../images/foto6.jpg",
+      datePhoto: "../images/foto4.jpg",
+      pastMemories: [
+        { date: "12 Şubat 2025", image: "../images/fenerbahce.jpg", caption: "Fenerbahçe and love ❤️" },
+        { date: "10 Mart 2025", image: "../images/foto5.jpg", caption: "İnci'nin doğum günü!" },
+        { date: "19 Eylül 2025", image: "../images/foto3.jpg", caption: "İnci'nin doğum günü!" },
+        { date: "21 Aralık 2026", image: "../images/doomsday.jpg", caption: "Doomsday 💚" }
+      ],
+      firstMeetings: [
+        { year: "2024", date: "19 Eylül 2024", note: "Her şeyin başladığı ilk buluşmamız...", image: "../images/2024.jpg" },
+        { year: "2025", date: "4 Ocak 2025", note: "Yeni yıla birlikte ilk adımımız...", image: "../images/2025.jpg" },
+        { year: "2026", date: "1 Ocak 2026", note: "2026'daki ilk karemiz...", image: "../images/2026.jpg" }
+      ],
+      whatsapp: [
+        { text: "Aşkım", count: 1008 },
+        { text: "Günaydın", count: 836 },
+        { text: "Seni Seviyorum", count: 773 },
+        { text: "İyi geceler", count: 586 },
+        { text: "Arimi", count: 549 }
+      ],
+      songs: {
+        top5Audio: "",
+        top5StartTime: 0,
+        list: [
+          { title: "Sevince", artist: "Erkin Koray", image: "../images/sevince.jpeg", audio: "../music/sevince.mp3", startTime: 37 },
+          { title: "Fırtınam", artist: "Hayko Cepkin", image: "../images/firtinam.jpeg", audio: "../music/firtinam.mp3", startTime: 90 },
+          { title: "Fikrimin İnce Gülü", artist: "Dedublüman", image: "../images/fikrimin.jpeg", audio: "../music/fikrimin.mp3", startTime: 45 },
+          { title: "Talıyla Balla", artist: "Yalın", image: "../images/tatliylaballa.jpeg", audio: "../music/yalin.mp3", startTime: 62 },
+          { title: "Aynalı Kemer", artist: "Barış Manço", image: "../images/aynalikemer.jpeg", audio: "../music/aynali.mp3", startTime: 35 }
+        ]
+      },
+      places: [
+        { name: "Masal Park", memory: "İncinin evine yakın bir yer...", image: "../images/masal.jpg" },
+        { name: "Primemall", memory: "Harika bir AVM", image: "../images/primemall.jpeg" },
+        { name: "Yol Park", memory: "Mert'in evine yakın bir yer...", image: "../images/yolpark.jpg" },
+        { name: "Sankopark", memory: "Primemallin alternatifi...", image: "../images/sankopark.jpeg" },
+        { name: "Festival Park", memory: "İlk adımların atıldığı yer...", image: "../images/festival.jpeg" }
+      ],
+      pengu: {
+        name: "Pengü 🐧",
+        bio: "Gece uyumayan; bazen İnci'nin yastığı, bazen İnci'nin sarılma arkadaşı, bazen de İnci'nin peçetesi olan, babasının bir buçuk yıldır görmediği oğlumuz.",
+        image: "../images/pengu.jpg"
+      },
+      finalePhoto: "../images/final.jpg",
+      finaleNote:
+        "Seninle 2. tam yılımızı geçiriyoruz. 15 Eylül akşamı iyi ki o konsere gelmişim de seninle tanışmışız birtanem. Hayattaki en değer verdiğim insanlardan birisin ve inşallah da hep öyle kalacaksın. İnşallah senle birlikte daha nice yıllar görür ve kutlarız. Yeni yılın kutlu olsun birtanem, seni çok çok çok çooooooooook seviyoruummmmmm."
+    };
+
+    /* =========================================================================
+       YARDIMCI FONKSİYONLAR: GÜVENLİ FOTOĞRAF & PENGU SVG YEDEĞİ
+    ========================================================================= */
+    const CAMERA_SVG = `
+      <svg width="34" height="34" fill="none" stroke="rgba(249,168,212,0.75)" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8a2 2 0 012-2h2l1.5-2h5L16 6h2a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/>
+        <circle cx="12" cy="13" r="3.5"/>
+      </svg>`;
+
+    const PENGU_SVG = `
+      <svg width="108" height="108" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <ellipse cx="60" cy="68" rx="34" ry="40" fill="#1e293b"/>
+        <ellipse cx="60" cy="74" rx="22" ry="29" fill="#f8fafc"/>
+        <ellipse cx="26" cy="70" rx="9" ry="20" transform="rotate(14 26 70)" fill="#0f172a"/>
+        <ellipse cx="94" cy="70" rx="9" ry="20" transform="rotate(-14 94 70)" fill="#0f172a"/>
+        <circle cx="48" cy="52" r="4.5" fill="#0f172a"/>
+        <circle cx="72" cy="52" r="4.5" fill="#0f172a"/>
+        <circle cx="49.5" cy="50.5" r="1.5" fill="#ffffff"/>
+        <circle cx="73.5" cy="50.5" r="1.5" fill="#ffffff"/>
+        <ellipse cx="42" cy="60" rx="5" ry="3" fill="#fda4af" opacity="0.75"/>
+        <ellipse cx="78" cy="60" rx="5" ry="3" fill="#fda4af" opacity="0.75"/>
+        <path d="M53 58 L67 58 L60 66 Z" fill="#f59e0b"/>
+        <ellipse cx="47" cy="106" rx="9" ry="4.5" fill="#f59e0b"/>
+        <ellipse cx="73" cy="106" rx="9" ry="4.5" fill="#f59e0b"/>
+      </svg>`;
+
+    function createPhotoFrame(src, altText, isPengu = false) {
+      const frame = document.createElement("div");
+      frame.className = "photo-frame";
+
+      const showFallback = () => {
+        frame.innerHTML = `<div class="photo-fallback">${isPengu ? PENGU_SVG : CAMERA_SVG}</div>`;
+      };
+
+      if (!src || src.trim() === "") {
+        showFallback();
+        return frame;
+      }
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = altText || "Fotoğraf";
+      img.loading = "lazy";
+      img.onerror = showFallback;
+      frame.appendChild(img);
+      return frame;
+    }
+
+    function createFinaleUncroppedPhoto(src, altText) {
+      const polaroid = document.createElement("div");
+      polaroid.className = "letter-polaroid";
+
+      const showFallback = () => {
+        polaroid.innerHTML = `<div class="letter-photo-fallback">${CAMERA_SVG}<span>İnci &amp; Mert</span></div>`;
+      };
+
+      if (!src || src.trim() === "") {
+        showFallback();
+        return polaroid;
+      }
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = altText || "İnci & Mert Final";
+      img.loading = "lazy";
+      img.onerror = showFallback;
+      polaroid.appendChild(img);
+      return polaroid;
+    }
+
+    function createThumb(src, altText) {
+      const wrap = document.createElement("div");
+      wrap.className = "row-thumb";
+      const fallback = () => {
+        wrap.innerHTML = `<div class="photo-fallback" style="font-size:14px;">✨</div>`;
+      };
+      if (!src || src.trim() === "") {
+        fallback();
+        return wrap;
+      }
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = altText || "";
+      img.loading = "lazy";
+      img.onerror = fallback;
+      wrap.appendChild(img);
+      return wrap;
+    }
+
+    /* =========================================================================
+       TOAST BİLDİRİMİ & MÜZİK YÖNETİCİSİ (KESİNTİSİZ ÇALMA)
+    ========================================================================= */
+    const bgAudio = document.getElementById("bgAudio");
+    const audioPill = document.getElementById("audioPill");
+    const pillEq = document.getElementById("pillEq");
+    const pillIcon = document.getElementById("pillIcon");
+    const toastEl = document.getElementById("toast");
+
+    let currentTrackKey = null;
+    let activeSongIndex = -1;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function syncAudioPill() {
+      if (!audioPill) return;
+      const isPlaying = !bgAudio.paused && bgAudio.currentSrc !== "";
+      if (isPlaying) {
+        pillEq.classList.remove("paused");
+        pillIcon.textContent = "❚❚";
+      } else {
+        pillEq.classList.add("paused");
+        pillIcon.textContent = "▶";
+      }
+      syncSongRowsUI();
+    }
+
+    function playTrack(key, src, startTime = 0, songIdx = -1, notifyOnFail = false) {
+      if (!src || src.trim() === "") {
+        if (notifyOnFail) showToast("Şarkı dosyası bulunamadı veya oynatılamadı");
+        return;
+      }
+
+      if (currentTrackKey === key && !bgAudio.paused) {
+        return;
+      }
+
+      currentTrackKey = key;
+      activeSongIndex = songIdx;
+
+      try {
+        bgAudio.pause();
+        bgAudio.src = src;
+        bgAudio.load();
+
+        const seekAndPlay = () => {
+          try {
+            if (startTime > 0 && isFinite(startTime)) {
+              bgAudio.currentTime = startTime;
+            }
+          } catch (_) {}
+          const p = bgAudio.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => syncAudioPill()).catch(() => {
+              syncAudioPill();
+              if (notifyOnFail) showToast("Şarkı dosyası bulunamadı veya oynatılamadı");
+            });
+          }
+        };
+
+        bgAudio.onloadedmetadata = seekAndPlay;
+        bgAudio.onerror = () => {
+          syncAudioPill();
+          if (notifyOnFail) showToast("Şarkı dosyası bulunamadı veya oynatılamadı");
+        };
+
+        const directPlay = bgAudio.play();
+        if (directPlay && typeof directPlay.catch === "function") {
+          directPlay.catch(() => {});
+        }
+        syncAudioPill();
+      } catch (_) {
+        syncAudioPill();
+        if (notifyOnFail) showToast("Şarkı dosyası bulunamadı veya oynatılamadı");
+      }
+    }
+
+    bgAudio.addEventListener("play", syncAudioPill);
+    bgAudio.addEventListener("pause", syncAudioPill);
+
+    audioPill.addEventListener("click", () => {
+      try {
+        if (bgAudio.paused) {
+          if (!bgAudio.src && WRAPPED_DATA.introAudio) {
+            playTrack("intro", WRAPPED_DATA.introAudio, WRAPPED_DATA.introStartTime, -1, true);
+          } else {
+            const p = bgAudio.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => showToast("Şarkı dosyası bulunamadı veya oynatılamadı"));
+            }
+          }
+        } else {
+          bgAudio.pause();
+        }
+      } catch (_) {}
+    });
+
+    /* =========================================================================
+       SLAYTLARI VERİDEN OLUŞTURMA
+    ========================================================================= */
+    function renderAllContent() {
+      // Kilit Ekranı Fotoğrafı
+      document.getElementById("slot-lock-photo").appendChild(
+        createPhotoFrame(WRAPPED_DATA.heroPhoto, "İnci & Mert")
+      );
+
+      // Slayt 3: Tarih Fotoğrafı
+      document.getElementById("slot-date-photo").appendChild(
+        createPhotoFrame(WRAPPED_DATA.datePhoto, "19 Eylül 2024")
+      );
+
+      // Slayt 5–8: Tam Ekran Geçmiş Anılar
+      WRAPPED_DATA.pastMemories.forEach((mem, idx) => {
+        const sec = document.getElementById(`mem-slide-${idx}`);
+        if (!sec) return;
+        const bgDiv = document.createElement("div");
+        bgDiv.className = "memory-bg";
+
+        if (mem.image) {
+          const img = document.createElement("img");
+          img.src = mem.image;
+          img.alt = mem.caption;
+          img.loading = "lazy";
+          img.onerror = () => {
+            bgDiv.innerHTML = `<div class="photo-fallback">${CAMERA_SVG}</div>`;
+          };
+          bgDiv.appendChild(img);
+        } else {
+          bgDiv.innerHTML = `<div class="photo-fallback">${CAMERA_SVG}</div>`;
+        }
+
+        sec.appendChild(bgDiv);
+        sec.insertAdjacentHTML("beforeend", `
+          <div class="memory-date-pill reveal">${mem.date}</div>
+          <div class="memory-caption-overlay">
+            <div class="memory-caption-text reveal d1">${mem.caption}</div>
+          </div>
+        `);
+      });
+
+      // Slayt 10–12: Yıllık İlk Buluşmalar (2024, 2025, 2026)
+      WRAPPED_DATA.firstMeetings.forEach((item, idx) => {
+        const sec = document.getElementById(`meet-slide-${idx}`);
+        if (!sec) return;
+        const inner = document.createElement("div");
+        inner.className = "slide-inner";
+        inner.innerHTML = `
+          <div class="giant-year reveal-pop">${item.year}</div>
+          <div class="pill reveal d1">${item.date}</div>
+        `;
+        const slot = document.createElement("div");
+        slot.className = "photo-slot size-lg";
+        slot.appendChild(createPhotoFrame(item.image, `${item.year} İlk Buluşma`));
+        inner.appendChild(slot);
+
+        const note = document.createElement("p");
+        note.className = "meeting-note reveal d2";
+        note.textContent = item.note;
+        inner.appendChild(note);
+        sec.appendChild(inner);
+      });
+
+      // Slayt 14–16: WhatsApp #3 -> #2 -> #1
+      [2, 1, 0].forEach((idx) => {
+        const item = WRAPPED_DATA.whatsapp[idx];
+        const sec = document.getElementById(`wa-spot-${idx}`);
+        if (!sec || !item) return;
+        sec.innerHTML = `
+          <div class="slide-inner">
+            <div class="rank-badge green reveal-pop">#${idx + 1}</div>
+            <div class="wa-spotlight-bubble reveal d1">
+              <div class="wa-word">"${item.text}"</div>
+            </div>
+            <div class="wa-big-count reveal d2" id="wa-num-${idx}">0</div>
+            <div class="wa-count-label reveal d3">kez yazıldı</div>
+          </div>
+        `;
+      });
+
+      // Slayt 17: WhatsApp İlk 5
+      const waList = document.getElementById("wa-top5-list");
+      const maxWa = Math.max(...WRAPPED_DATA.whatsapp.map((w) => w.count), 1);
+      WRAPPED_DATA.whatsapp.forEach((item, idx) => {
+        const pct = Math.max(12, Math.round((item.count / maxWa) * 100));
+        const row = document.createElement("div");
+        row.className = `wa-row reveal d${idx + 1}`;
+        row.innerHTML = `
+          <div class="wa-row-top">
+            <span class="wa-row-title">#${idx + 1} &nbsp;${item.text}</span>
+            <span class="wa-row-count">${item.count.toLocaleString("tr-TR")}</span>
+          </div>
+          <div class="wa-bar-track">
+            <div class="wa-bar-fill" data-width="${pct}%"></div>
+          </div>
+        `;
+        waList.appendChild(row);
+      });
+
+      // Slayt 19–21: Şarkılar #3 -> #2 -> #1
+      [2, 1, 0].forEach((idx) => {
+        const song = WRAPPED_DATA.songs.list[idx];
+        const sec = document.getElementById(`song-spot-${idx}`);
+        if (!sec || !song) return;
+        const inner = document.createElement("div");
+        inner.className = "slide-inner";
+        inner.innerHTML = `<div class="rank-badge reveal-pop">#${idx + 1}</div>`;
+
+        const slot = document.createElement("div");
+        slot.className = "photo-slot size-sq";
+        slot.appendChild(createPhotoFrame(song.image, song.title));
+        inner.appendChild(slot);
+
+        inner.insertAdjacentHTML("beforeend", `
+          <h3 class="title-md reveal d1" style="margin-top:16px;">${song.title}</h3>
+          <p class="subtitle reveal d2" style="margin-top:4px;">${song.artist}</p>
+          <div class="eq-bars reveal d3" style="margin-top:14px;"><span></span><span></span><span></span><span></span></div>
+        `);
+        sec.appendChild(inner);
+      });
+
+      // Slayt 22: Şarkılar İlk 5 (Tıklanabilir)
+      const songsList = document.getElementById("songs-top5-list");
+      WRAPPED_DATA.songs.list.forEach((song, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `media-row reveal d${idx + 1}`;
+        btn.dataset.songRow = String(idx);
+
+        const rank = document.createElement("span");
+        rank.className = "row-rank";
+        rank.textContent = `#${idx + 1}`;
+        btn.appendChild(rank);
+        btn.appendChild(createThumb(song.image, song.title));
+
+        const info = document.createElement("div");
+        info.className = "row-info";
+        info.innerHTML = `<div class="row-title">${song.title}</div><div class="row-sub">${song.artist}</div>`;
+        btn.appendChild(info);
+
+        const eq = document.createElement("div");
+        eq.className = "eq-bars row-eq";
+        eq.innerHTML = "<span></span><span></span><span></span>";
+        btn.appendChild(eq);
+
+        const playIcon = document.createElement("div");
+        playIcon.className = "row-play-btn";
+        playIcon.textContent = "▶";
+        btn.appendChild(playIcon);
+
+        btn.addEventListener("click", () => {
+          const key = `song-${idx}`;
+          if (currentTrackKey === key && !bgAudio.paused) {
+            bgAudio.pause();
+          } else {
+            playTrack(key, song.audio, song.startTime, idx, true);
+          }
+          syncAudioPill();
+        });
+
+        songsList.appendChild(btn);
+      });
+
+      // Slayt 24–26: Mekanlar #3 -> #2 -> #1 (Ziyaret sayısı yok)
+      [2, 1, 0].forEach((idx) => {
+        const place = WRAPPED_DATA.places[idx];
+        const sec = document.getElementById(`place-spot-${idx}`);
+        if (!sec || !place) return;
+        const inner = document.createElement("div");
+        inner.className = "slide-inner";
+        inner.innerHTML = `<div class="rank-badge amber reveal-pop">#${idx + 1}</div>`;
+
+        const slot = document.createElement("div");
+        slot.className = "photo-slot size-lg";
+        slot.appendChild(createPhotoFrame(place.image, place.name));
+        inner.appendChild(slot);
+
+        inner.insertAdjacentHTML("beforeend", `
+          <h3 class="title-md reveal d1" style="margin-top:16px;">${place.name}</h3>
+          <p class="subtitle reveal d2" style="margin-top:6px;">${place.memory}</p>
+        `);
+        sec.appendChild(inner);
+      });
+
+      // Slayt 27: Mekanlar İlk 5 (Ziyaret sayısı yok)
+      const placesList = document.getElementById("places-top5-list");
+      WRAPPED_DATA.places.forEach((place, idx) => {
+        const row = document.createElement("div");
+        row.className = `media-row reveal d${idx + 1}`;
+        const rank = document.createElement("span");
+        rank.className = "row-rank";
+        rank.textContent = `#${idx + 1}`;
+        row.appendChild(rank);
+        row.appendChild(createThumb(place.image, place.name));
+        const info = document.createElement("div");
+        info.className = "row-info";
+        info.innerHTML = `<div class="row-title">${place.name}</div><div class="row-sub">${place.memory}</div>`;
+        row.appendChild(info);
+        placesList.appendChild(row);
+      });
+
+      // Slayt 29: Pengü
+      document.getElementById("pengu-name").textContent = WRAPPED_DATA.pengu.name;
+      document.getElementById("pengu-bio").textContent = WRAPPED_DATA.pengu.bio;
+      document.getElementById("slot-pengu-photo").appendChild(
+        createPhotoFrame(WRAPPED_DATA.pengu.image, WRAPPED_DATA.pengu.name, true)
+      );
+
+      // Slayt 31: Mektup Finali (Kırpılmamış Doğal En-Boy Oranlı Fotoğraf)
+      document.getElementById("finale-note").textContent = WRAPPED_DATA.finaleNote;
+      document.getElementById("slot-finale-photo").appendChild(
+        createFinaleUncroppedPhoto(WRAPPED_DATA.finalePhoto, "İnci & Mert Final")
+      );
+      document.getElementById("btnMainMenu").href = WRAPPED_DATA.mainMenuUrl;
+    }
+
+    function syncSongRowsUI() {
+      const isPlaying = !bgAudio.paused && bgAudio.currentSrc !== "";
+      document.querySelectorAll("button[data-song-row]").forEach((btn) => {
+        const idx = Number(btn.dataset.songRow);
+        const active = isPlaying && activeSongIndex === idx;
+        btn.classList.toggle("is-playing", active);
+        const icon = btn.querySelector(".row-play-btn");
+        if (icon) icon.textContent = active ? "❚❚" : "▶";
+      });
+    }
+
+    /* =========================================================================
+       CANLI TARİH SAYACI (19 EYLÜL 2024 • 19:00) & SAYI ANİMASYONU
+    ========================================================================= */
+    const startTimestamp = new Date(WRAPPED_DATA.anniversaryISO).getTime();
+    let liveCounterTimer = null;
+
+    function getElapsedParts() {
+      const diff = Math.max(0, Date.now() - startTimestamp);
+      const totalSecs = Math.floor(diff / 1000);
+      const days = Math.floor(totalSecs / 86400);
+      const hours = Math.floor((totalSecs % 86400) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+      return { days, hours, mins, secs };
+    }
+
+    function animateNumber(el, target, duration = 700) {
+      if (!el) return;
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString("tr-TR");
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    function startLiveCounter() {
+      const dEl = document.getElementById("cnt-days");
+      const hEl = document.getElementById("cnt-hours");
+      const mEl = document.getElementById("cnt-mins");
+      const sEl = document.getElementById("cnt-secs");
+      const nowParts = getElapsedParts();
+
+      animateNumber(dEl, nowParts.days, 850);
+      animateNumber(hEl, nowParts.hours, 650);
+      animateNumber(mEl, nowParts.mins, 650);
+      animateNumber(sEl, nowParts.secs, 500);
+
+      clearInterval(liveCounterTimer);
+      liveCounterTimer = setInterval(() => {
+        const p = getElapsedParts();
+        dEl.textContent = p.days.toLocaleString("tr-TR");
+        hEl.textContent = String(p.hours).padStart(2, "0");
+        mEl.textContent = String(p.mins).padStart(2, "0");
+        sEl.textContent = String(p.secs).padStart(2, "0");
+        sEl.classList.add("pulse");
+        setTimeout(() => sEl.classList.remove("pulse"), 180);
+      }, 1000);
+    }
+
+    /* =========================================================================
+       SLAYT AKTİVASYON & INTERSECTION OBSERVER (+ SCROLL YEDEĞİ)
+    ========================================================================= */
+    const container = document.getElementById("reelsContainer");
+    let appStarted = false;
+    let activeSlideEl = null;
+
+    function handleSlideEnter(slide) {
+      if (!appStarted || activeSlideEl === slide) return;
+      activeSlideEl = slide;
+
+      if (slide.dataset.trigger === "date") {
+        startLiveCounter();
+      }
+
+      if (slide.dataset.waSpot !== undefined) {
+        const idx = Number(slide.dataset.waSpot);
+        const item = WRAPPED_DATA.whatsapp[idx];
+        const numEl = document.getElementById(`wa-num-${idx}`);
+        if (item && numEl) animateNumber(numEl, item.count, 900);
+      }
+
+      if (slide.dataset.trigger === "wa-top5") {
+        slide.querySelectorAll(".wa-bar-fill").forEach((bar) => {
+          bar.style.width = bar.dataset.width;
+        });
+      }
+
+      if (slide.dataset.songIdx !== undefined) {
+        const idx = Number(slide.dataset.songIdx);
+        const song = WRAPPED_DATA.songs.list[idx];
+        if (song && song.audio) {
+          playTrack(`song-${idx}`, song.audio, song.startTime, idx, false);
+        }
+      }
+
+      if (slide.dataset.trigger === "songs-top5") {
+        if (WRAPPED_DATA.songs.top5Audio && WRAPPED_DATA.songs.top5Audio.trim() !== "") {
+          playTrack("songs-top5", WRAPPED_DATA.songs.top5Audio, WRAPPED_DATA.songs.top5StartTime, -1, false);
+        }
+      }
+      // Slayt 23–31 arası çalan müzik kesintisiz devam eder.
+    }
+
+    function handleSlideLeave(slide) {
+      if (slide.dataset.trigger === "wa-top5") {
+        slide.querySelectorAll(".wa-bar-fill").forEach((bar) => {
+          bar.style.width = "0%";
+        });
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-active");
+            handleSlideEnter(entry.target);
+          } else {
+            entry.target.classList.remove("is-active");
+            handleSlideLeave(entry.target);
+          }
+        });
+      },
+      { root: container, threshold: 0.55 }
+    );
+
+    // Mobil WebView için hafif scroll yedeği
+    let scrollFallbackTimer = null;
+    container.addEventListener("scroll", () => {
+      if (!appStarted) return;
+      clearTimeout(scrollFallbackTimer);
+      scrollFallbackTimer = setTimeout(() => {
+        const h = container.clientHeight || window.innerHeight;
+        const idx = Math.round(container.scrollTop / h);
+        const slides = container.querySelectorAll(".slide");
+        const target = slides[idx];
+        if (target && !target.classList.contains("is-active")) {
+          slides.forEach((s) => s.classList.remove("is-active"));
+          target.classList.add("is-active");
+          handleSlideEnter(target);
+        }
+      }, 120);
+    }, { passive: true });
+
+    /* =========================================================================
+       SLAYT 31: İNTERAKTİF MEKTUP AÇILMA & SIFIRLAMA
+    ========================================================================= */
+    let letterOpened = false;
+    let letterTimers = [];
+
+    function openLetter() {
+      if (letterOpened) return;
+      letterOpened = true;
+
+      const envWrap = document.getElementById("envelopeWrap");
+      const sheetWrap = document.getElementById("letterSheetWrap");
+      const actions = document.getElementById("finaleActions");
+
+      envWrap.classList.add("is-opening");
+
+      letterTimers.push(setTimeout(() => {
+        envWrap.classList.add("is-gone");
+        sheetWrap.classList.add("is-risen");
+        sheetWrap.setAttribute("aria-hidden", "false");
+      }, 500));
+
+      letterTimers.push(setTimeout(() => {
+        sheetWrap.classList.add("is-unfolded");
+      }, 950));
+
+      letterTimers.push(setTimeout(() => {
+        actions.classList.add("is-visible");
+      }, 1850));
+    }
+
+    function resetLetter() {
+      letterTimers.forEach((t) => clearTimeout(t));
+      letterTimers = [];
+      letterOpened = false;
+
+      const envWrap = document.getElementById("envelopeWrap");
+      const sheetWrap = document.getElementById("letterSheetWrap");
+      const actions = document.getElementById("finaleActions");
+
+      envWrap.classList.remove("is-opening", "is-gone");
+      sheetWrap.classList.remove("is-risen", "is-unfolded");
+      sheetWrap.setAttribute("aria-hidden", "true");
+      actions.classList.remove("is-visible");
+    }
+
+    /* =========================================================================
+       BAŞLATMA & ETKİLEŞİMLER
+    ========================================================================= */
+    function startWrapped() {
+      if (appStarted) return;
+      appStarted = true;
+
+      const lockScreen = document.getElementById("lockScreen");
+      lockScreen.classList.add("is-hidden");
+      setTimeout(() => {
+        lockScreen.style.display = "none";
+      }, 580);
+
+      container.classList.remove("is-locked");
+      audioPill.classList.add("is-visible");
+
+      const firstSlide = container.querySelector('[data-slide="1"]');
+      if (firstSlide) {
+        firstSlide.classList.add("is-active");
+        activeSlideEl = firstSlide;
+      }
+
+      try {
+        if (WRAPPED_DATA.introAudio && WRAPPED_DATA.introAudio.trim() !== "") {
+          playTrack("intro", WRAPPED_DATA.introAudio, WRAPPED_DATA.introStartTime, -1, false);
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAllContent();
+
+      document.querySelectorAll(".slide").forEach((s) => observer.observe(s));
+
+      document.getElementById("startBtn").addEventListener("click", startWrapped);
+
+      document.querySelectorAll(".scroll-cue[data-next]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextEl = container.querySelector(`[data-slide="${btn.dataset.next}"]`);
+          if (nextEl) nextEl.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("envelopeBtn").addEventListener("click", openLetter);
+
+      document.getElementById("btnBackTop").addEventListener("click", () => {
+        container.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(resetLetter, 600);
+      });
+    });
+  </script>
+</body>
+</html>
